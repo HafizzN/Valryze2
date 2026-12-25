@@ -1,60 +1,152 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Valryze HR Portal
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem manajemen SDM dan presensi digital untuk perusahaan, terdiri dari portal web (Laravel) dan aplikasi mobile (Flutter) yang memakai data yang sama.
 
-## About Laravel
+Valryze menyatukan presensi, shift, cuti, izin, lembur, payroll, surat, dan laporan dalam satu sistem, dengan alur persetujuan dan hak akses sesuai peran.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<!-- Tambahkan 2 sampai 4 screenshot di sini, misalnya:
+![Dashboard](docs/dashboard.png)
+![Presensi mobile](docs/mobile-check-in.png)
+-->
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Presensi**
+- Check-in dan check-out dengan foto dan lokasi GPS, lewat web atau aplikasi mobile
+- Validasi radius lokasi kantor (geofencing) dengan rumus Haversine
+- Pemeriksaan indikasi GPS palsu di server
+- Shift kerja, keterlambatan, dan pulang lebih awal
 
-## Learning Laravel
+**Pengajuan dan persetujuan**
+- Pengajuan cuti, izin, dan lembur
+- Persetujuan berjenjang untuk cuti dan lembur: manager divisi, lalu HRD
+- Persetujuan satu tahap untuk izin
+- Penambahan jatah cuti otomatis setiap bulan
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+**Administrasi SDM**
+- Data karyawan, divisi, jabatan, shift, dan lokasi kantor
+- Pengaturan gaji pokok, tunjangan, potongan BPJS, dan pajak
+- Surat, dokumen perusahaan, pengumuman, dan kalender hari libur
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Laporan dan pengawasan**
+- Laporan kehadiran, keterlambatan, cuti, izin, dan sebaran lokasi presensi
+- Ekspor laporan kehadiran ke PDF dan Excel
+- Log aktivitas pengguna untuk audit
 
-## Laravel Sponsors
+**Notifikasi**
+- Notifikasi di aplikasi dan push notification lewat Firebase Cloud Messaging
+- Pengingat presensi dan ulang tahun terjadwal
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Peran pengguna
 
-### Premium Partners
+| Peran | Akses utama |
+| --- | --- |
+| Super Admin | Seluruh fitur, termasuk pengaturan perusahaan, pengguna, dan log audit |
+| HRD | Data karyawan, master data, payroll, laporan, dan persetujuan akhir |
+| Manager | Presensi tim, laporan, payroll, dan persetujuan tahap pertama untuk divisinya |
+| Karyawan | Presensi, pengajuan, riwayat, dan dokumen |
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Alur persetujuan cuti
 
-## Contributing
+```mermaid
+flowchart LR
+    A[Karyawan mengajukan] --> B{Manager}
+    B -->|Setuju| C{HRD}
+    B -->|Tolak| E[Ditolak]
+    C -->|Setuju| D[Disetujui dan tercatat di presensi]
+    C -->|Tolak| E
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+HRD dan Super Admin juga dapat menyetujui pengajuan secara langsung.
 
-## Code of Conduct
+## Teknologi
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Bagian | Teknologi |
+| --- | --- |
+| Backend dan API | PHP 8.2+, Laravel 12, Spatie Laravel Permission |
+| Web | Blade, Tailwind CSS, Alpine.js, Vite |
+| Mobile | Flutter (Dart) |
+| Database | MySQL |
+| Laporan | Laravel DomPDF, Laravel Excel |
+| Pengujian | PHPUnit |
 
-## Security Vulnerabilities
+## Menjalankan di komputer lokal
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Yang dibutuhkan: PHP 8.2+, Composer, Node.js, dan MySQL.
 
-## License
+```bash
+git clone https://github.com/HafizzN/Valryze2.git
+cd Valryze2
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# VALRYZE
+Buat database kosong, lalu sesuaikan `.env`. File contohnya memakai pengaturan production, jadi ubah nilai berikut untuk pemakaian lokal:
+
+```dotenv
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+SESSION_SECURE_COOKIE=false
+
+DB_DATABASE=valryze
+DB_USERNAME=nama_user_database
+DB_PASSWORD=password_database
+```
+
+Siapkan database dan jalankan aplikasi:
+
+```bash
+php artisan migrate --seed
+php artisan storage:link
+composer run dev
+```
+
+Buka http://localhost:8000. Akun contoh untuk setiap peran dibuat oleh `database/seeders/DatabaseSeeder.php`. Akun itu hanya untuk pengembangan, jadi ganti password-nya sebelum aplikasi dipasang di server.
+
+Untuk menjalankan tugas terjadwal secara lokal:
+
+```bash
+php artisan schedule:work
+```
+
+### Aplikasi mobile
+
+Ubah `baseUrl` di `mobile/lib/services/api_service.dart` ke alamat API Anda, lalu:
+
+```bash
+cd mobile
+flutter pub get
+flutter run
+```
+
+Push notification memerlukan proyek Firebase sendiri. Simpan kredensialnya di variabel `FIREBASE_CREDENTIALS` atau di `storage/app/firebase-service-account.json`, dan jangan masukkan ke Git.
+
+## Pengujian
+
+```bash
+php artisan test
+```
+
+Pengujian mencakup autentikasi, presensi (web dan API), cuti, izin, lembur, payroll, laporan, kalender, dan notifikasi.
+
+## Struktur proyek
+
+```text
+app/Http/Controllers/       Logika portal web
+app/Http/Controllers/Api/   API untuk aplikasi mobile
+app/Services/               Geofencing, watermark foto, dan push notification
+app/Console/Commands/       Tugas terjadwal
+database/                   Migrasi dan data contoh
+mobile/                     Aplikasi Flutter
+tests/                      Pengujian otomatis
+```
+
+Panduan penggunaan lengkap tersedia di [BUKU_PANDUAN.md](BUKU_PANDUAN.md).
+
+## Pembuat
+
+Hafizul Hanif, mahasiswa S-1 Bisnis Digital, Universitas Negeri Padang
+[GitHub](https://github.com/HafizzN) | [LinkedIn](https://www.linkedin.com/in/hafizul-hanif-0a51b1289)
